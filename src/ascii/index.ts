@@ -60,10 +60,11 @@ export interface AsciiRenderOptions {
  * Detect the diagram type from the mermaid source text.
  * Mirrors the detection logic in src/index.ts for the SVG renderer.
  */
-function detectDiagramType(text: string): 'flowchart' | 'sequence' | 'class' | 'er' | 'xychart' {
+function detectDiagramType(text: string): 'flowchart' | 'sequence' | 'class' | 'er' | 'xychart' | 'quadrant' {
   const firstLine = text.trim().split('\n')[0]?.trim().toLowerCase() ?? ''
 
   if (/^xychart(-beta)?\b/.test(firstLine)) return 'xychart'
+  if (/^quadrantchart\s*$/.test(firstLine)) return 'quadrant'
   if (/^sequencediagram\s*$/.test(firstLine)) return 'sequence'
   if (/^classdiagram\s*$/.test(firstLine)) return 'class'
   if (/^erdiagram\s*$/.test(firstLine)) return 'er'
@@ -126,6 +127,9 @@ export function renderMermaidASCII(
 
     case 'sequence':
       return renderSequenceAscii(text, config, colorMode, theme)
+
+    case 'quadrant':
+      throw new Error('Quadrant charts are not yet supported in ASCII output')
 
     case 'class':
       return renderClassAscii(text, config, colorMode, theme)

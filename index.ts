@@ -106,6 +106,7 @@ async function generateHtml(): Promise<string> {
     Class: '#f59e0b',
     ER: '#ef4444',
     'XY Chart': '#f97316',
+    Quadrant: '#14b8a6',
     'Theme Showcase': '#06b6d4',
   }
 
@@ -116,6 +117,7 @@ async function generateHtml(): Promise<string> {
     'Class': 'Class: ',
     'ER': 'ER: ',
     'XY Chart': 'XY: ',
+    'Quadrant': 'Quadrant: ',
     'Theme Showcase': 'Theme: ',
   }
 

@@ -1295,4 +1295,27 @@ export const samples: Sample[] = [
     line [72, 65, 58, 50, 43, 36, 29, 22, 14, 0]`,
     options: { interactive: true },
   },
+
+  // ══════════════════════════════════════════════════════════════════════════
+  //  QUADRANT CHARTS
+  // ══════════════════════════════════════════════════════════════════════════
+
+  {
+    title: 'Quadrant: Campaign Reach vs Engagement',
+    category: 'Quadrant',
+    description: 'Quadrant chart showing how campaigns cluster across reach and engagement.',
+    source: `quadrantChart
+    title Reach and engagement of campaigns
+    x-axis Low Reach --> High Reach
+    y-axis Low Engagement --> High Engagement
+    quadrant-1 We should expand
+    quadrant-2 Need to promote
+    quadrant-3 Re-evaluate
+    quadrant-4 May be improved
+    Campaign A: [0.3, 0.6]
+    Campaign B: [0.45, 0.23]
+    Campaign C: [0.57, 0.69]
+    Campaign D: [0.78, 0.34]`,
+    options: { interactive: true },
+  },
 ]

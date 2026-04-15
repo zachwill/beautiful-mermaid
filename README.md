@@ -37,7 +37,7 @@ The ASCII rendering engine is based on [mermaid-ascii](https://github.com/Alexan
 
 ## Features
 
-- **6 diagram types** — Flowcharts, State, Sequence, Class, ER, and XY Charts (bar, line, combined)
+- **7 diagram types** — Flowcharts, State, Sequence, Class, ER, XY Charts (bar, line, combined), and Quadrant Charts
 - **Dual output** — SVG for rich UIs, ASCII/Unicode for terminals
 - **Synchronous rendering** — No async, no flash. Works with React `useMemo()`
 - **15 built-in themes** — And dead simple to add your own
@@ -415,6 +415,34 @@ xychart-beta horizontal
 
 **Multi-series:** Add multiple `bar` and/or `line` declarations. Each series gets a distinct color from a monochromatic palette derived from the theme's accent color.
 
+### Quadrant Charts
+
+Quadrant charts plot labeled points on a normalized 0..1 × 0..1 plane using Mermaid's `quadrantChart` syntax.
+
+```
+quadrantChart
+    title Reach and engagement of campaigns
+    x-axis Low Reach --> High Reach
+    y-axis Low Engagement --> High Engagement
+    quadrant-1 We should expand
+    quadrant-2 Need to promote
+    quadrant-3 Re-evaluate
+    quadrant-4 May be improved
+    Campaign A: [0.3, 0.6]
+    Campaign B: [0.45, 0.23]
+    Campaign C: [0.57, 0.69]
+    Campaign D: [0.78, 0.34]
+```
+
+Supported today:
+
+- Title
+- X-axis and y-axis endpoint labels
+- Quadrant labels (`quadrant-1` through `quadrant-4`)
+- Labeled points (`Label: [x, y]`) with `x` and `y` between `0` and `1`
+
+**Note:** Quadrant charts are currently supported in SVG output. Hover tooltips are available with `interactive: true`. ASCII output is not implemented yet.
+
 ### XY Chart Styling
 
 The chart renderer follows a clean, minimal design philosophy inspired by Apple and Craft:
@@ -517,9 +545,11 @@ Render a Mermaid diagram to SVG. Synchronous. Auto-detects diagram type.
 | `layerSpacing` | `number` | `40` | Vertical spacing between layers |
 | `componentSpacing` | `number` | `24` | Spacing between disconnected components |
 | `thoroughness` | `number` | `3` | Crossing minimization trials (1-7, higher = better but slower) |
-| `interactive` | `boolean` | `false` | Enable hover tooltips on XY chart bars and data points |
+| `interactive` | `boolean` | `false` | Enable hover tooltips on XY chart bars/data points and quadrant chart points |
 
 **XY Charts:** Diagrams starting with `xychart-beta` are auto-detected — no separate function needed. The `accent` color option drives the chart series color palette.
+
+**Quadrant Charts:** Diagrams starting with `quadrantChart` are auto-detected and rendered as SVG.
 
 ### `renderMermaidSVGAsync(text, options?): Promise<string>`
 
